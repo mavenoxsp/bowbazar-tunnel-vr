@@ -14,7 +14,7 @@ Open the GitHub Pages link in any browser. On a VR headset (for example Meta Que
 
 ## VR controls
 
-Left stick moves, right stick turns, B toggles fly, X shows the wrist menu, A brings the tools to hand. Grip picks up a tool or a cable, trigger uses the tool on a part. Point and pull the trigger at the wrist menu to choose.
+Left stick moves, right stick turns, B toggles fly, X shows the wrist menu, Y brings the tools to hand. Grip picks up a tool or a cable, trigger uses the tool on a part. Point and pull the trigger at the wrist menu to choose.
 
 ## Other
 
