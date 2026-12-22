@@ -1,23 +1,38 @@
 # Bowbazar tunnels 3D / VR
 
-Interactive 3D and WebXR model of the EB and WB tunnels with strain gauges, Geolook wireless nodes and gateways, cable tray and cable routes.
+An interactive 3D and WebXR experience of structural health monitoring in the eastbound and westbound Bowbazar tunnels: strain gauges, Geolook wireless nodes, gateways, cable tray and cable routes.
 
-Open the GitHub Pages link in any browser. On a Meta Quest, open the same link in the headset browser and press **Enter VR**. You start in the lobby.
+Open the GitHub Pages link in any browser. On a Meta Quest, open the same link in the headset browser and press **Enter VR**. You start in the lobby, where a guide speaks to you.
 
 ## Story
 
-1. **Descend**: from the street (traffic stops if you step into the road) down through glass ground into the tunnel
-2. **The pass**: a metro train rushes past, the live strain graph spikes
-3. **Ride a reading**: shrink and follow one reading from the gauge, through the node, by radio to the gateway and up to the sky
+1. **Descend**: a Kolkata street with traffic and people, then a lift down to the tunnel
+2. **The pass**: stop signs flash, the horn sounds and a metro train goes by while the live strain graph moves
+3. **Ride a reading**: follow one reading from the gauge, along the tray, through the node, by radio to the gateway
 4. **Live dashboard**: every node and gauge on one screen
-5. **Earthquake**: feel the tremor, see the alarm, go to the red node
+5. **Earthquake**: feel the drill, see the alarm, go to the red node
 6. **Slow squeeze**: 30 days of ring convergence in 30 seconds
-7. **Fix a node**: tools on your belt, open the lid, work on the circuit
+7. **Fix a node**: pick up real tools, open the lid, work on the circuit
+8. **Explore freely**: walk the tunnels
 
-Narration plays as floating subtitles with a spoken voice where the browser has one. On a computer, press **Story ▶**.
+Day light or night can be changed in the lobby, in the menu, or with the button under the 3D view. The guide's voice can be turned off; subtitles stay on.
 
 ## Controls
 
-See `controller-guide.png`. Left stick walks, right stick forward aims a teleport arc, X opens the menu, Y returns to the lobby, A continues, B toggles fly. Grip holds a tool or cable, trigger uses it. With hand tracking, pinch to select and touch the menu with a fingertip.
+See `controller-guide.png`.
 
-All readings, alarms and day counts shown are illustrative.
+- **Tools**: reach for a tool and press grip or trigger once. It stays in your hand. Press grip again to put it down. You can also point at a tool from further away.
+- **Work**: touch the yellow marker with the right tool. The work starts by itself.
+- **Cables**: hold grip on a cable to pull it, let go to release.
+- **Bare hands**: pinch works like grip and trigger. Pinch the subtitle to continue. A left pinch in the air opens the menu.
+- Left stick walks, right stick forward teleports, right stick sideways turns. X opens the menu, Y returns to the lobby, A continues, B toggles fly.
+
+All readings, alarms, day counts, depths and soil layers shown are illustrative.
+
+## Credits
+
+People and guide: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT). Hands and controllers: [WebXR input profiles](https://github.com/immersive-web/webxr-input-profiles) (MIT). 3D library: [three.js](https://threejs.org) (MIT). Voice: Kokoro (Apache 2.0). Fonts: Barlow (OFL).
+
+Vehicles, tools and props are from Sketchfab under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed in size, colour and detail: hatchback, SUV and sedan by Daniel Zhabotinsky; Hindustan Ambassador by rSquare; Autorickshaw by IanWhittaker; TATA 2515 by danieljorge435; Generic Town Bus by own.guest; Suzuki Carry Minivan by ProPolyModels; Old Scooter by Nadia Ribitis; drill by Artieee; screwdriver by kubassa; wrench by Oliver Triplett; hammer by re1monsen; welder by RAW; fire extinguisher by Loïc.
+
+The train, buildings, street and signs were made for this project.
