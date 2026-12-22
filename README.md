@@ -13,7 +13,9 @@ Open the GitHub Pages link in any browser. On a Meta Quest, open the same link i
 5. **Earthquake**: feel the drill, see the alarm, go to the red node
 6. **Slow squeeze**: 30 days of ring convergence in 30 seconds
 7. **Fix a node**: pick up real tools, open the lid, work on the circuit
-8. **Explore freely**: walk the tunnels
+8. **Explore freely**: walk both tunnels, take the lift to the street and back, call the metro
+9. **Travel by rail**: ride the inspection trolley, the battery locomotive, or drive the metro from its cab
+10. **Drive or fly**: taxi, auto, bus or helicopter
 
 Day light or night can be changed in the lobby, in the menu, or with the button under the 3D view. The guide's voice can be turned off; subtitles stay on.
 
@@ -25,7 +27,12 @@ See `controller-guide.png`.
 - **Work**: touch the yellow marker with the right tool. The work starts by itself.
 - **Cables**: hold grip on a cable to pull it, let go to release.
 - **Bare hands**: pinch works like grip and trigger. Pinch the subtitle to continue. A left pinch in the air opens the menu.
-- Left stick walks, right stick forward teleports, right stick sideways turns. X opens the menu, Y returns to the lobby, A continues, B toggles fly.
+- **Travel**: open the menu, choose Travel, and pick a vehicle. The left stick drives and steers, the right trigger goes, the left trigger brakes, B gets you out. In the helicopter the right stick climbs and sinks. **Auto** on the panel drives for you.
+- Left stick walks, right stick forward teleports, right stick sideways turns. X opens the menu, Y returns to the lobby, A continues, B toggles fly on foot.
+
+## Picture quality
+
+The headset version uses photographed light, sun shadows and scanned surfaces, drawn close to the panel's own resolution. On a computer with a graphics card, **Ultra graphics** under the 3D view adds moving shadows and sharper drawing.
 
 All readings, alarms, day counts, depths and soil layers shown are illustrative.
 
@@ -33,6 +40,8 @@ All readings, alarms, day counts, depths and soil layers shown are illustrative.
 
 People and guide: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT). Hands and controllers: [WebXR input profiles](https://github.com/immersive-web/webxr-input-profiles) (MIT). 3D library: [three.js](https://threejs.org) (MIT). Voice: Kokoro (Apache 2.0). Fonts: Barlow (OFL).
 
-Vehicles, tools and props are from Sketchfab under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed in size, colour and detail: hatchback, SUV and sedan by Daniel Zhabotinsky; Hindustan Ambassador by rSquare; Autorickshaw by IanWhittaker; TATA 2515 by danieljorge435; Generic Town Bus by own.guest; Suzuki Carry Minivan by ProPolyModels; Old Scooter by Nadia Ribitis; drill by Artieee; screwdriver by kubassa; wrench by Oliver Triplett; hammer by re1monsen; welder by RAW; fire extinguisher by Loïc.
+Vehicles, tools and props are from Sketchfab under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed in size, colour and detail: hatchback, SUV and sedan by Daniel Zhabotinsky; Hindustan Ambassador by rSquare; Autorickshaw by IanWhittaker; TATA 2515 by danieljorge435; Generic Town Bus by own.guest; Suzuki Carry Minivan by ProPolyModels; Old Scooter by Nadia Ribitis; drill by Artieee; screwdriver by kubassa; wrench by Oliver Triplett; hammer by re1monsen; welder by RAW; helicopter by surveytown; fire extinguisher by Loïc.
 
-The train, buildings, street and signs were made for this project.
+Sky, light and scanned surfaces: [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com) (CC0).
+
+The train, trolley, engine, buildings, street and signs were made for this project.
