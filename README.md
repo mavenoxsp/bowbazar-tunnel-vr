@@ -2,20 +2,22 @@
 
 Interactive 3D and WebXR model of the EB and WB tunnels with strain gauges, Geolook wireless nodes and gateways, cable tray and cable routes.
 
-Open the GitHub Pages link in any browser. On a VR headset (for example Meta Quest), open the same link in the headset browser and press **Enter VR**.
+Open the GitHub Pages link in any browser. On a Meta Quest, open the same link in the headset browser and press **Enter VR**. You start in the lobby.
 
-## Training
+## Story
 
-- **Work on node**: stands you on a work platform at the selected node. Pick a tool (screwdriver, spanner, hammer, drill, welder) and tap a part.
-- **Training bay**: a practice wall in the shaft box with its own node, gauges, gateway and a bench with tools.
-- Tasks: open the lid and see the circuit, release and pull out a cable, put it back, close up, drill and set an anchor, weld G77 mounting blocks on a practice plate.
-- Cables are flexible: drag them on screen, or grip them in VR.
-- With the lid open, each channel's reading runs from the gauge, along the cable, into its terminal and over the board, then the radio sends it to the gateway.
+1. **Descend**: from the street (traffic stops if you step into the road) down through glass ground into the tunnel
+2. **The pass**: a metro train rushes past, the live strain graph spikes
+3. **Ride a reading**: shrink and follow one reading from the gauge, through the node, by radio to the gateway and up to the sky
+4. **Live dashboard**: every node and gauge on one screen
+5. **Earthquake**: feel the tremor, see the alarm, go to the red node
+6. **Slow squeeze**: 30 days of ring convergence in 30 seconds
+7. **Fix a node**: tools on your belt, open the lid, work on the circuit
 
-## VR controls
+Narration plays as floating subtitles with a spoken voice where the browser has one. On a computer, press **Story ▶**.
 
-Left stick moves, right stick turns, B toggles fly, X shows the wrist menu, Y brings the tools to hand. Grip picks up a tool or a cable, trigger uses the tool on a part. Point and pull the trigger at the wrist menu to choose.
+## Controls
 
-## Other
+See `controller-guide.png`. Left stick walks, right stick forward aims a teleport arc, X opens the menu, Y returns to the lobby, A continues, B toggles fly. Grip holds a tool or cable, trigger uses it. With hand tracking, pinch to select and touch the menu with a fingertip.
 
-**Outside** shows the ground as a cutaway with indicative soil layers, the street and buildings above. **Music** plays a generated ambient track. **Data flow** shows radio packets from every node to its gateway.
+All readings, alarms and day counts shown are illustrative.
