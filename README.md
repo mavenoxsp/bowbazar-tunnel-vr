@@ -14,8 +14,12 @@ Open the GitHub Pages link in any browser. On a Meta Quest, open the same link i
 6. **Slow squeeze**: 30 days of ring convergence in 30 seconds
 7. **Fix a node**: pick up real tools, open the lid, work on the circuit
 8. **Explore freely**: walk both tunnels, take the lift to the street and back, call the metro
-9. **Travel by rail**: ride the inspection trolley, the battery locomotive, or drive the metro from its cab
-10. **Drive or fly**: taxi, auto, bus or helicopter
+9. **Drive or fly**: inspection trolley, inspection engine, metro cab, taxi, auto, bus or helicopter
+10. **Gateway planner**: remove, add or move gateways and nodes, and see which nodes still reach a gateway
+
+## Gateway planner
+
+Open `Gateway planner` under the 3D view, in the menu or in the lobby. Green lines are routes in use, grey lines are other clear views, red shows where the curve ends a gateway's view, and orange marks where a repeater is needed. A view counts as clear when a straight ray stays at least 1 m from the lining. This is geometry, not a radio measurement: check signal strength on site before fixing the positions.
 
 Day light or night can be changed in the lobby, in the menu, or with the button under the 3D view. The guide's voice can be turned off; subtitles stay on.
 
@@ -28,11 +32,11 @@ See `controller-guide.png`.
 - **Cables**: hold grip on a cable to pull it, let go to release.
 - **Bare hands**: pinch works like grip and trigger. Pinch the subtitle to continue. A left pinch in the air opens the menu.
 - **Travel**: open the menu, choose Travel, and pick a vehicle. The left stick drives and steers, the right trigger goes, the left trigger brakes, B gets you out. In the helicopter the right stick climbs and sinks. **Auto** on the panel drives for you.
-- Left stick walks, right stick forward teleports, right stick sideways turns. X opens the menu, Y returns to the lobby, A continues, B toggles fly on foot.
+- Left stick walks, right stick forward teleports, right stick sideways turns. Eye height for seated use is under Options in the menu. X opens the menu, Y returns to the lobby, A continues, B toggles fly on foot.
 
 ## Picture quality
 
-The headset version uses photographed light, sun shadows and scanned surfaces, drawn close to the panel's own resolution. On a computer with a graphics card, **Ultra graphics** under the 3D view adds moving shadows and sharper drawing.
+The headset version uses photographed light, sun shadows and scanned surfaces, set for a steady 72 pictures a second. On a computer with a graphics card, **Ultra graphics** under the 3D view adds moving shadows and sharper drawing.
 
 All readings, alarms, day counts, depths and soil layers shown are illustrative.
 
