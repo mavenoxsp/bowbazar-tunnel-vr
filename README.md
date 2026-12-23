@@ -15,13 +15,16 @@ Open the GitHub Pages link in any browser. On a Meta Quest, open the same link i
 7. **Fix a node**: pick up real tools, open the lid, work on the circuit
 8. **Explore freely**: walk both tunnels, take the lift to the street and walk there, call the metro, get into any stopped vehicle
 9. **Drive or fly**: inspection trolley, inspection engine, metro cab, taxi, auto, bus or helicopter
-10. **Gateway planner**: move gateways and nodes along both tunnels in plan and L-section, with live radio routes, cable length and advice
+10. **Gateway planner**: a live 3D model where gateways and nodes slide along both tunnels, with plan, L-section and full size views, radio links, cable length and advice
 
 ## Gateway planner
 
-Open `Gateway planner` under the 3D view, in the menu or in the lobby. One sheet shows the plan of both tunnels and, below it, the long section (L-section) of each tunnel.
+Open `Gateway planner` under the 3D view, in the menu or in the lobby. It is a live 3D model of both tunnels, with the nodes, gateways, gauge cables, radio links and passing metros.
 
-- **Move**: drag any gateway or node along the tunnel, in the plan or in the L-section. In the headset, point at it and hold the trigger. The arrow buttons and the arrow keys move it ring by ring. Boxes settle on ring positions.
+- **Views**: 3D model, plan, L-section (the tunnels unroll into a straight long section with ring numbers) and Stand inside, which puts you in the full size tunnel next to the chosen box.
+- **Move**: drag any gateway or node along the tunnel, in the 3D model, the plan or the L-section. In the headset, point at it and hold the trigger. The arrow buttons and the arrow keys move it ring by ring. Boxes settle on ring positions.
+- **Turn the model** on a screen: drag empty space, scroll or pinch to zoom.
+- **Colours**: green is a link in use, red is a cut link, blue is the stretch the chosen box can see, and the orange ring marks a better place. A passing metro cuts the links it covers.
 - **Live results**: radio routes, hops, the stretch the chosen box can see, and the cable to cut change as it moves. Cable is worked out for each gauge: distance to the node, plus 10%, plus 3 m, rounded up.
 - **Advice**: every second ring in the tunnel is checked for the chosen box, then the rings beside the best ones. For a gateway it gives the best ring. For a node it gives the least cable ring, the nearest ring with a direct view of a gateway, and the extra cable that needs.
 - **Layouts**: 2, 3 and 4 gateways and the first drawing are compared with yours for cable, connection, a standing train and the loss of one gateway.
