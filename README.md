@@ -50,6 +50,14 @@ See `controller-guide.png`.
 
 The headset version uses photographed light, sun shadows and scanned surfaces, set for a steady 72 pictures a second. On a computer with a graphics card, **Ultra graphics** under the 3D view adds moving shadows and sharper drawing.
 
+## Tunnel finish
+
+The lining, the walkway plates, the plinths and rail seats, the cable brackets, the fire main, the handrail, the lamps, the red ring numbers and the escape signs follow photographs and videos taken in the running tunnel. The lining and plate surfaces were made from those photographs. The photographs themselves are not in this repository.
+
+- Services on the walls are placed as seen near rings 1101 to 1111. Their exact heights and the side of the third rail at rings 1189 to 1356 need checking on site.
+- Panel layout, cast marks and stains are typical, not a record of each ring. Leaks seen on site are not shown.
+- In the eastbound tunnel the cable runs are moved a little to leave room for the nodes and the new cable tray.
+
 ## Loop track
 
 The two curved tubes that join the eastbound and westbound tunnels were added so that a ride can go round without stopping. They are not part of the real alignment and carry no gauges.

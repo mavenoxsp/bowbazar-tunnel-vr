@@ -187,7 +187,7 @@ td.c{font-weight:700}
 <div class="band"><div class="wrap notes">
 <div><h3>From the drawing</h3><p>Alignment and 300 m curve, ring numbers and positions, the WB break at the shaft boxes B1 to B7, the stair link, gauge rings and angles, and the 5.80 m lining inside diameter.</p></div>
 <div><h3>From public sources</h3><p>Rings of 5 segments plus 1 key, 275 mm thick. Standard gauge track. 750 V DC third rail.</p></div>
-<div><h3>Assumed for now</h3><p>Walkway 1.1 m above rail. EB: tray 2.95 m and node 3.30 m above rail. WB: walkway is on the node wall, so tray 3.25 m and node 3.57 m, keeping 2.1 m headroom over the walkway. Third rail side, bolt pockets, lights, enclosure looks and shaft height are indicative. The two curved tubes that join the tunnels in a loop were added for the ride and are not part of the real alignment.</p></div>
+<div><h3>Assumed for now</h3><p>Walkway 1.1 m above rail. EB: tray 2.95 m and node 3.30 m above rail. WB: walkway is on the node wall, so tray 3.25 m and node 3.57 m, keeping 2.1 m headroom over the walkway. Third rail side, bolt pockets, lights, enclosure looks and shaft height are indicative. The lining surface, walkway, cable brackets, pipes and signs follow site photographs taken near rings 1101 to 1111, so their exact heights in this stretch need a site check. The two curved tubes that join the tunnels in a loop were added for the ride and are not part of the real alignment.</p></div>
 <div><h3>Free move and VR</h3><p>Free move: joystick or WASD to walk, drag to look, Fly to pass through the lining. In a headset: left stick walks, right stick turns and teleports, X or the plate on your left wrist opens the menu, A continues. Near a stopped vehicle a small icon appears: point and click it, or press A in the headset or F on a keyboard, to get in. In a vehicle the left stick drives, B gets you out. On a screen, open Story, then Explore freely: WASD or the joystick moves you, M opens the menu. Reach for a tool and grip it once: it stays in your hand until you grip again. Bare hands work too, with a pinch. "Enter VR" appears only where the browser allows VR, which the Claude viewer usually does not.</p></div>
 </div></div>
 
@@ -322,8 +322,8 @@ const M={
   linOut:new T.MeshStandardMaterial({color:0x8d8c87,roughness:1,side:T.DoubleSide}),
   slab:new T.MeshStandardMaterial({vertexColors:true,map:noiseTex('#8d8b84',0.18),roughness:0.95,side:T.DoubleSide}),
   walk:new T.MeshStandardMaterial({vertexColors:true,map:noiseTex('#9a978f',0.15),roughness:0.95,side:T.DoubleSide}),
-  rail:new T.MeshStandardMaterial({color:0x7d7670,metalness:0.6,roughness:0.45,side:T.DoubleSide}),
-  railTop:new T.MeshStandardMaterial({color:0xc9c6c2,metalness:0.9,roughness:0.25,side:T.DoubleSide}),
+  rail:new T.MeshStandardMaterial({color:0x4b423c,metalness:0.35,roughness:0.7,side:T.DoubleSide}),
+  railTop:new T.MeshStandardMaterial({color:0xa3a09c,metalness:0.9,roughness:0.34,side:T.DoubleSide}),
   sleeper:new T.MeshStandardMaterial({color:0x9b988f,roughness:0.9}),
   clipM:new T.MeshStandardMaterial({color:0x2b2b2b,roughness:0.6,metalness:0.3}),
   third:new T.MeshStandardMaterial({color:0x6f6f72,metalness:0.7,roughness:0.4,side:T.DoubleSide}),
@@ -383,7 +383,7 @@ function tube(pts,r,seg=5){
   return{pos,idx}}
 function lampE(s,a,b,na,nb,ns,ws){const ph=(ws>0?-46:46)*DEG,la=-Math.sin(ph)*(R-0.14),lb=Math.cos(ph)*(R-0.14);let e=0;const k0=Math.round((s-4)/9.6);for(let k=k0-2;k<=k0+2;k++)for(const o of [-0.45,0,0.45]){const ds=4+k*9.6+o-s,da=la-a,db=lb-b,r2=ds*ds+da*da+db*db+0.12,r=Math.sqrt(r2);const c=(da*na+db*nb+ds*ns)/r;const lc=Math.max(0.12,(da*la+db*lb)/(r*Math.hypot(la,lb)));if(c>0)e+=c*lc/r2}return e}
 /* turn that into a soft pool of light: never black, never burnt out */
-const poolK=e=>0.46+1.0*(1-Math.exp(-e*0.8));
+const poolK=e=>0.24+1.62*(1-Math.exp(-e*7));
 function bakeSweep(g,path,prof,t){const p=g.attributes.position,q=g.attributes.normal,n=prof.length,c=new Float32Array(p.count*3),ws=WALKSIDE[t];for(let i=0;i<p.count;i++){const f=path[Math.floor(i/n)],a=prof[i%n][0],b=prof[i%n][1];const nx=q.getX(i),ny=q.getY(i),nz=q.getZ(i);let na=nx*f.ux+nz*f.uz,nb=ny,ns=nx*f.tx+nz*f.tz;let k=f.ring?Math.max(poolK(lampE(f.s,a,b,na,nb,ns,ws)),poolK(lampE(f.s,a,b,-na,-nb,-ns,ws))):1.0;const cor=Math.min(1,0.62+Math.abs(Math.sqrt(Math.max(0,R*R-b*b))-Math.abs(a))*0.8);k*=cor;c[i*3]=k;c[i*3+1]=k*0.985;c[i*3+2]=k*0.955}g.setAttribute('color',new T.BufferAttribute(c,3));return g}
 function mergeTubes(list){const pos=[],idx=[];for(const t of list){const o=pos.length/3;pos.push(...t.pos);for(const i of t.idx)idx.push(i+o)}return geo(pos,null,idx)}
 /* ---------- groups ---------- */
@@ -397,10 +397,10 @@ function lining(list,phi0,phi1,grp){
   ext.push({...A,x:A.x-(B.x-A.x)/dA*0.6,z:A.z-(B.z-A.z)/dA*0.6});ext.push(...list);ext.push({...Y,x:Y.x+(Y.x-Z.x)/dZ*0.6,z:Y.z+(Y.z-Z.z)/dZ*0.6});
   const pth=mkPath(ext);const nseg=Math.max(4,Math.round((phi1-phi0)/5));
   const tt=RING.EB[list[0].ring]===undefined||Math.abs(RING.EB[list[0].ring].x-list[0].x)>0.01?'WB':'EB',s00=(ringS[tt][list[0].ring]||0)-0.6;const build=(r,tex)=>{const pos=[],uv=[],idx=[],col=[];
-    for(const p of pth)for(let j=0;j<=nseg;j++){const ph=(phi0+(phi1-phi0)*j/nseg)*DEG;const a=-Math.sin(ph)*r,b=Math.cos(ph)*r;pos.push(p.x+p.ux*a,b,p.z+p.uz*a);uv.push(p.s/2.4,(((phi0+(phi1-phi0)*j/nseg)%360)+360)%360/360);if(tex){const e=poolK(lampE(s00+p.s,a,b,Math.sin(ph),-Math.cos(ph),0,WALKSIDE[tt]))*(0.93+0.12*Math.abs(Math.sin((s00+p.s)*12.9898)*43758.5453%1))*(b<-1.2?0.72+0.28*Math.min(1,(b+2.9)/1.7):1);col.push(e,e*0.985,e*0.955)}}
+    for(const p of pth)for(let j=0;j<=nseg;j++){const ph=(phi0+(phi1-phi0)*j/nseg)*DEG;const a=-Math.sin(ph)*r,b=Math.cos(ph)*r;pos.push(p.x+p.ux*a,b,p.z+p.uz*a);{let f=phi0+(phi1-phi0)*j/nseg;if(f>180)f-=360;uv.push(-p.s/4.8,1-(f+135)/270)};if(tex){const e=poolK(lampE(s00+p.s,a,b,Math.sin(ph),-Math.cos(ph),0,WALKSIDE[tt]))*(0.93+0.12*Math.abs(Math.sin((s00+p.s)*12.9898)*43758.5453%1))*(b<-1.2?0.72+0.28*Math.min(1,(b+2.9)/1.7):1);col.push(e*0.985,e*0.995,e)}}
     for(let i=0;i<pth.length-1;i++)for(let j=0;j<nseg;j++){const a=i*(nseg+1)+j,b=a+1,c=a+nseg+1,d=c+1;idx.push(a,c,b,b,c,d)}
     const gg=geo(pos,uv,idx);if(tex)gg.setAttribute('color',new T.Float32BufferAttribute(col,3));return gg};
-  add(new T.Mesh(build(R,true),M.lin),grp);add(new T.Mesh(build(RO,false),M.linOut),grp);
+  add(new T.Mesh(build(R,true),M.lin),grp);M.shell=M.shell||M.linOut.clone();add(new T.Mesh(build(RO,false),M.shell),grp);
   if(phi1-phi0<360)for(const ph of [phi0,phi1]){const prof=[[-Math.sin(ph*DEG)*R,Math.cos(ph*DEG)*R],[-Math.sin(ph*DEG)*RO,Math.cos(ph*DEG)*RO]];add(new T.Mesh(sweep(pth,prof,false),M.linOut),grp)}
   /* end rings */
   for(const p of [pth[0],pth[pth.length-1]]){const sh=new T.Shape();sh.absarc(0,0,RO,0,Math.PI*2);const ho=new T.Path();ho.absarc(0,0,R,0,Math.PI*2);sh.holes.push(ho);
@@ -412,41 +412,15 @@ G.crown.visible=false;
 for(const t of ['EB','WB']){
   const path=PATH[t],ws=WALKSIDE[t];
   const hw=Math.sqrt(R*R-SLAB*SLAB);
-  const spf=[[-hw,SLAB],[-1.45,SLAB],[-0.8,SLAB],[-0.18,SLAB],[-0.12,SLAB-0.06],[0.12,SLAB-0.06],[0.18,SLAB],[0.8,SLAB],[1.45,SLAB],[hw,SLAB],[hw,SLAB-0.3],[-hw,SLAB-0.3]];const slab=bakeSweep(sweep(path,spf,true,3),path,spf,t);add(new T.Mesh(slab,M.slab));
+  const spf=[];{const q=[[-2.02,-2.10],[-1.10,-2.10],[-1.085,-2.046],[-0.42,-2.046],[-0.405,-2.18],[-0.13,-2.18],[-0.12,-2.23],[0.12,-2.23],[0.13,-2.18],[0.405,-2.18],[0.42,-2.046],[1.085,-2.046],[1.10,-2.10],[2.02,-2.10]];q.forEach((p,i)=>{spf.push(p);if(i&&i<q.length-1)spf.push([p[0]+1e-4,p[1]])})}const slab=bakeSweep(sweep(path,spf,false,3),path,spf,t);add(new T.Mesh(slab,M.slab));
   const wy=Math.sqrt(R*R-WALK*WALK);
   const runs=[];{let cur2=[];for(const q of path){if(q.ring){cur2.push(q)}else if(cur2.length){runs.push(cur2);cur2=[]}}if(cur2.length)runs.push(cur2)}   /* no walkway inside the shaft box */
-  for(const rp of runs){if(rp.length<2)continue;{const wp0=[[1.55*ws,SLAB],[1.55*ws,WALK],[wy*ws,WALK],[hw*ws,SLAB]];add(new T.Mesh(bakeSweep(sweep(rp,wp0,true,3),rp,wp0,t),M.walk))}
-    add(new T.Mesh(sweep(rp,[[1.55*ws,WALK-0.02],[1.55*ws,WALK+0.06],[1.58*ws,WALK+0.06],[1.58*ws,WALK-0.02]]),M.cover))}
   for(const sg of [-1,1]){const c=0.7535*sg;
     add(new T.Mesh(sweep(path,[[c-0.075,RAIL-0.172],[c+0.075,RAIL-0.172],[c+0.075,RAIL-0.16],[c+0.008,RAIL-0.14],[c+0.008,RAIL-0.05],[c+0.036,RAIL-0.04],[c+0.036,RAIL-0.004],[c-0.036,RAIL-0.004],[c-0.036,RAIL-0.04],[c-0.008,RAIL-0.05],[c-0.008,RAIL-0.14],[c-0.075,RAIL-0.16]]),M.rail));
     add(new T.Mesh(sweep(path,[[c-0.034,RAIL-0.004],[c+0.034,RAIL-0.004],[c+0.034,RAIL],[c-0.034,RAIL]]),M.railTop))}
   const tr=-ws*1.48;
   add(new T.Mesh(sweep(path,[[tr-0.04,RAIL-0.05],[tr+0.04,RAIL-0.05],[tr+0.04,RAIL+0.06],[tr-0.04,RAIL+0.06]]),M.third));
-  add(new T.Mesh(sweep(path,[[tr-0.10*ws,RAIL+0.16],[tr+0.16*-ws,RAIL+0.16],[tr+0.16*-ws,RAIL+0.18],[tr-0.10*ws,RAIL+0.18]]),M.cover));
-  /* sleepers, fastenings, third rail insulators */
-  const L=path[path.length-1].s,ns=Math.floor(L/0.6);
-  const sl=new T.InstancedMesh(new T.BoxGeometry(0.28,0.1,2.3),M.sleeper,ns);
-  const fc=new T.InstancedMesh(new T.BoxGeometry(0.16,0.05,0.12),M.clipM,ns*4);
-  const ni=Math.floor(L/4.8);const ins=new T.InstancedMesh(new T.CylinderGeometry(0.05,0.06,0.2,10),M.ins,ni);
-  const m4=new T.Matrix4(),q=new T.Quaternion();
-  const place=(mesh,i,p,a,b,ry=0)=>{const ang=Math.atan2(p.tx,p.tz);q.setFromAxisAngle(V(0,1,0),ang+ry);m4.compose(V(p.x+p.ux*a,b,p.z+p.uz*a),q,V(1,1,1));mesh.setMatrixAt(i,m4)};
-  for(let i=0;i<ns;i++){const p=pathAt(path,0.3+i*0.6);place(sl,i,p,0,SLAB+0.03,0);let k=0;for(const sg of [-1,1])for(const d of [-0.11,0.11])place(fc,i*4+(k++),p,0.7535*sg+d,RAIL-0.15,0)}
-  for(let i=0;i<ni;i++){const p=pathAt(path,2+i*4.8);place(ins,i,p,tr,RAIL-0.12,0)}
-  /* sleeper boxes are oriented along tunnel: rotate so long side is lateral */
-  sl.geometry.rotateY(Math.PI/2);sl.geometry.rotateY(-Math.PI/2);
-  add(sl);add(fc);add(ins);
-  /* handrail on walkway side */
-  const hy=WALK+1.0,hx=Math.sqrt(R*R-hy*hy)-0.12;
-  add(new T.Mesh(mergeTubes(runs.filter(r=>r.length>1).map(r=>tube(r.map(p=>P(p,hx*ws,hy)),0.022,8))),M.hand));
-  const nb=Math.floor(L/2.4),hb=new T.InstancedMesh(new T.BoxGeometry(0.03,0.03,0.12),M.hand,nb);
-  for(let i=0;i<nb;i++){const p=pathAt(path,1.2+i*2.4);if(inBox(p.x,p.z)){hb.setMatrixAt(i,new T.Matrix4().makeScale(0,0,0));continue}const ang=Math.atan2(p.ux,p.uz);q.setFromAxisAngle(V(0,1,0),ang);m4.compose(P(p,(hx+0.06)*ws,hy),q,V(1,1,1));hb.setMatrixAt(i,m4)}add(hb);
-  /* lights: linear LED on walkway-side wall every 9.6 m */
-  const nl=Math.floor(L/9.6),lph=ws>0?-46:46;
-  const lm=new T.InstancedMesh(new T.BoxGeometry(1.2,0.05,0.09),M.lamp,nl),lh=new T.InstancedMesh(new T.BoxGeometry(1.26,0.08,0.12),M.lampH,nl);
-  for(let i=0;i<nl;i++){const p=pathAt(path,4+i*9.6);if(inBox(p.x,p.z)){lh.setMatrixAt(i,new T.Matrix4().makeScale(0,0,0));lm.setMatrixAt(i,new T.Matrix4().makeScale(0,0,0));continue}
-    const a=-Math.sin(lph*DEG)*(R-0.1),b=Math.cos(lph*DEG)*(R-0.1);const ang=Math.atan2(p.tx,p.tz)-Math.PI/2;q.setFromAxisAngle(V(0,1,0),ang);
-    m4.compose(P(p,a,b),q,V(1,1,1));lh.setMatrixAt(i,m4);m4.compose(P(p,a*0.985,b*0.985-0.02),q,V(1,1,1));lm.setMatrixAt(i,m4)}
-  add(lm);add(lh)}
+}
 function RINGNEAR(t,p){return true}
 /* ---------- shaft box and stair ---------- */
 function walls(poly,y0,y1,mat,grp=G.world){const pos=[],uv=[];const n=poly.length;
@@ -728,7 +702,7 @@ camHands.add(hands.L.g,hands.R.g);hands.R.curl(0.05,0.55);hands.L.curl(0.25,0.3)
 function where(x,z){if(window.XP){const zf=XP.floorAt(x,z);if(zf!==undefined)return zf}if(window.TRK){const dk=TRK.deckAt(x,z);if(dk)return dk}let best=null;for(const t of ['EB','WB']){const P2=PATH[t];let bi=-1,bd=1e9;for(let i=0;i<P2.length;i+=2){const d=(P2[i].x-x)**2+(P2[i].z-z)**2;if(d<bd){bd=d;bi=i}}
     for(let i=Math.max(0,bi-2);i<=Math.min(P2.length-1,bi+2);i++){const d=(P2[i].x-x)**2+(P2[i].z-z)**2;if(d<=bd){bd=d;bi=i}}
     const q=P2[bi];const a=(x-q.x)*q.ux+(z-q.z)*q.uz,al=(x-q.x)*q.tx+(z-q.z)*q.tz;
-    if(Math.abs(a)<R-0.15&&(Math.abs(al)<1.0)){const fl=a*WALKSIDE[t]>1.55?WALK:SLAB+0.07;if(!best)best={t,floor:fl,a,ring:q.ring}}}
+    if(Math.abs(a)<R-0.15&&(Math.abs(al)<1.0)){const fl=a*WALKSIDE[t]>1.52?WALK:SLAB+0.03;if(!best&&a*WALKSIDE[t]<2.56)best={t,floor:fl,a,ring:q.ring}}}
   if(!best)for(const t of ['LA','LB']){const P2=PATH[t];let bi=-1,bd=1e9;for(let i=0;i<P2.length;i++){const d=(P2[i].x-x)**2+(P2[i].z-z)**2;if(d<bd){bd=d;bi=i}}const q=P2[bi],a=(x-q.x)*q.ux+(z-q.z)*q.uz,al=(x-q.x)*q.tx+(z-q.z)*q.tz;if(Math.abs(a)<2.75&&Math.abs(al)<1.0){const d=Math.min(q.s,P2[P2.length-1].s-q.s);best={t,floor:a>1.5&&d<2.2?WALK-(WALK-SLAB-0.07)*Math.min(1,d/2.1):SLAB+0.07,a,ring:null,loop:true}}}
   if(!best&&inBox(x,z))best={t:'WB',floor:SLAB,a:0,ring:null,box:true};
   return best}
@@ -1467,9 +1441,9 @@ const PT={};function ptex(n,srgb,rep){return PT[n]||(PT[n]=new Promise((res,rej)
 function metres(m,k){m.customProgramCacheKey=()=>'mtr'+k;m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <uv_vertex>',`#ifdef USE_UV
 vec3 bn=abs(normalize(normal));vUv=(bn.y>0.6?position.xz:vec2(dot(position.xz,normalize(vec2(-normal.z,normal.x)+vec2(1e-5))),position.y))*${k.toFixed(3)};
 #endif`)}}
-async function loadSurfaces(){const [lc,ln,lr,cc,cn]=await Promise.all([ptex('lin_c',1),ptex('lin_n'),ptex('lin_r'),ptex('con_c',1),ptex('con_n')]);
-  M.lin.map=lc;M.lin.normalMap=ln;M.lin.normalScale.set(1,1);M.lin.roughnessMap=lr;M.lin.roughness=1;M.lin.metalness=0;M.lin.needsUpdate=true;
-  for(const [m,k,c] of [[M.slab,.42,0xb9b6b0],[M.walk,.42,0xd6d3cc],[M.box,.3,0xcfccc4]]){m.map=cc;m.normalMap=cn;m.normalScale.set(.8,.8);m.color.set(c);m.roughness=.86;metres(m,k);m.needsUpdate=true}need=true}
+async function loadSurfaces(){const [lc,ln,lr,cc,cn]=await Promise.all([ptex('lin_c',1),ptex('lin_n'),0,ptex('con_c',1),ptex('con_n')]);
+  M.lin.map=lc;M.lin.normalMap=ln;M.lin.normalScale.set(1.1,1.1);M.lin.color.set(0xffffff);M.lin.roughness=.9;M.lin.metalness=0;M.lin.needsUpdate=true;
+  for(const [m,k,c] of [[M.slab,.42,0xe9e8e5],[M.walk,.42,0xd6d3cc],[M.box,.3,0xcfccc4]]){m.map=cc;m.normalMap=cn;m.normalScale.set(.8,.8);m.color.set(c);m.roughness=.86;metres(m,k);m.needsUpdate=true}need=true}
 function useEnv(m,k=1){if(!m||!m.isMeshStandardMaterial)return m;m.envMapIntensity=Math.min(1.25,0.35+k*0.75);return m}
 /* ---------- loading ---------- */
 const files={};let LD=null;
@@ -1624,15 +1598,14 @@ const EXITS=[];
  const cols=4,cw=512,ch=204,rows=Math.ceil(SECT.length/cols),AT=2048;const at=tex(AT,AT,(g)=>{g.clearRect(0,0,AT,AT);let s2=5;const r2=()=>(s2=(s2*16807)%2147483647)/2147483647;SECT.forEach((q,i)=>{const x=(i%cols)*cw,y=Math.floor(i/cols)*ch;g.save();g.beginPath();g.rect(x,y,cw,ch);g.clip();g.fillStyle='#f6c400';g.fillRect(x+3,y+3,cw-6,ch-6);g.strokeStyle='#141414';g.lineWidth=5;g.strokeRect(x+11,y+11,cw-22,ch-22);
      g.fillStyle='#141414';g.textAlign='left';g.font='600 41px '+FH;g.fillText(FULL[q.t],x+28,y+55);g.textAlign='right';g.fillText('RING '+q.ring,x+cw-28,y+55);g.textAlign='left';g.font='600 72px '+FH;g.fillText('SECTION '+q.sec,x+27,y+122);g.font='600 31px '+FB;g.fillText(q.n+' strain gauges   ·   Node '+[...q.nodes].map((n,j)=>j?n.slice(3):n).join(' and '),x+28,y+168);
      for(let k=0;k<260;k++){g.fillStyle=`rgba(120,112,96,${r2()*0.22})`;g.fillRect(x+r2()*cw,y+r2()*ch,1+r2()*4,1+r2()*2)}g.restore()})},{text:1});
- const o=quads(),rg=quads();SECT.forEach((q,i)=>{const s=ringS[q.t][q.ring];const x=(i%cols)*cw,y=Math.floor(i/cols)*ch;const uv=[(x+3)/AT,1-(y+ch-3)/AT,(x+cw-3)/AT,1-(y+3)/AT];const kit=KIT[q.t];wallQuad(o,q.t,s+1.02,1,kit.tray-1.02,kit.tray-0.34,0.86,uv);wallQuad(o,q.t,s+1.02,-1,q.t==='EB'?0.42:0.1,q.t==='EB'?1.1:0.78,0.86,uv);
-   /* thin painted ring line */const p2=PATH[q.t],b0=rg.pos.length/3,N=52;for(let j=0;j<=N;j++){const ph=(-128+256*j/N)*DEG;for(const d of [-0.05,0.05]){const p=pathAt(p2,s+d),a=-Math.sin(ph)*(R-0.009),yy=Math.cos(ph)*(R-0.009);rg.pos.push(p.x+p.ux*a,yy,p.z+p.uz*a);rg.nor.push(p.ux*Math.sin(ph),-Math.cos(ph),p.uz*Math.sin(ph));rg.uv.push(0,0)}if(j){const k=b0+j*2;rg.idx.push(k-2,k,k-1,k-1,k,k+1)}}});
+ const o=quads(),rg=quads();SECT.forEach((q,i)=>{const s=ringS[q.t][q.ring];const x=(i%cols)*cw,y=Math.floor(i/cols)*ch;const uv=[(x+3)/AT,1-(y+ch-3)/AT,(x+cw-3)/AT,1-(y+3)/AT];const kit=KIT[q.t];for(const sd of [1,-1]){const op=sd!==WALKSIDE[q.t];wallQuad(o,q.t,s+1.02,sd,op?-0.27:kit.tray-1.0,op?0.38:kit.tray-0.32,0.82,uv)}
+   /* thin painted ring line */const p2=PATH[q.t],b0=rg.pos.length/3,N=52;for(let j=0;j<=N;j++){const ph=(-128+256*j/N)*DEG;for(const d of [-0.018,0.018]){const p=pathAt(p2,s+d),a=-Math.sin(ph)*(R-0.009),yy=Math.cos(ph)*(R-0.009);rg.pos.push(p.x+p.ux*a,yy,p.z+p.uz*a);rg.nor.push(p.ux*Math.sin(ph),-Math.cos(ph),p.uz*Math.sin(ph));rg.uv.push(0,0)}if(j){const k=b0+j*2;rg.idx.push(k-2,k,k-1,k-1,k,k+1)}}});
  L0.panM=new T.MeshStandardMaterial({map:at,roughness:0.85,emissive:0xffffff,emissiveMap:at,emissiveIntensity:0.16});SGC.add(meshOf(o,L0.panM));SGC.add(meshOf(rg,new T.MeshStandardMaterial({color:0xf6c400,roughness:0.85,emissive:0x5a4700})));
  /* green way-out boards with the distance to the shaft (indicative) */
  const sEB=ringS.EB[doorRing];const bx=PATH.WB.filter(q=>!q.ring);const sWB=bx[bx.length>>1].s;for(const t of ['EB','WB']){const L=PATH[t][PATH[t].length-1].s,e=t==='EB'?sEB:sWB;for(let s=8;s<L-4;s+=18){const p=pathAt(PATH[t],s);if(inBox(p.x,p.z)||Math.abs(s-e)<5)continue;if(SECT.some(q=>q.t===t&&Math.abs(ringS[t][q.ring]-s)<1.7))s+=2.4;EXITS.push({t,s,e})}}
- const EC=3,EW=682,EH=170,er=Math.ceil(EXITS.length/EC);const et=tex(2048,2048,(g)=>{g.fillStyle='#0b7a3b';g.fillRect(0,0,2048,2048);EXITS.forEach((q,i)=>{const x=(i%EC)*EW,y=Math.floor(i/EC)*EH;const c=pathAt(PATH[q.t],q.s),side=WALKSIDE[q.t];const sg=Math.sign(-c.uz*side*c.tx+c.ux*side*c.tz);const right=(q.e-q.s)*sg>0;const d=Math.round(Math.abs(q.e-q.s));g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(x+10,y+10,EW-20,EH-20);
-     g.save();g.beginPath();g.rect(x,y,EW,EH);g.clip();const mx2=right?x+EW-250:x+130;runMan(g,right?mx2:mx2,y+34,100);const ax=right?x+EW-78:x+78;g.strokeStyle='#fff';g.lineWidth=13;g.lineCap='round';g.lineJoin='round';const k=right?1:-1;g.beginPath();g.moveTo(ax-34*k,y+85);g.lineTo(ax+34*k,y+85);g.moveTo(ax+8*k,y+56);g.lineTo(ax+36*k,y+85);g.lineTo(ax+8*k,y+114);g.stroke();
-     g.fillStyle='#fff';g.textAlign='left';const tx=right?x+40:x+280;g.font='600 66px '+FH;g.fillText('WAY OUT',tx,y+82);g.font='600 42px '+FB;g.fillText('Shaft '+d+' m',tx,y+134);g.restore()})},{text:1});
- const eo=quads();EXITS.forEach((q,i)=>{const x=(i%EC)*EW,y=Math.floor(i/EC)*EH;wallQuad(eo,q.t,q.s,WALKSIDE[q.t],q.t==='EB'?1.28:0.52,q.t==='EB'?1.53:0.77,0.5,[x/2048,1-(y+EH)/2048,(x+EW)/2048,1-y/2048],R-0.03)});L0.exM=new T.MeshStandardMaterial({map:et,roughness:0.6,emissive:0xffffff,emissiveMap:et,emissiveIntensity:0.75});SGC.add(meshOf(eo,L0.exM));
+ const EC=4,EW=512,EH=212;const et=tex(2048,2048,(g)=>{g.fillStyle='#123f28';g.fillRect(0,0,2048,2048);EXITS.forEach((q,i)=>{const x=(i%EC)*EW,y=Math.floor(i/EC)*EH;const c=pathAt(PATH[q.t],q.s),side=WALKSIDE[q.t];const sg=Math.sign(-c.uz*side*c.tx+c.ux*side*c.tz),east=q.e>q.s,right=(q.e-q.s)*sg>0,d=Math.round(Math.abs(q.e-q.s));g.fillStyle='#a5dba0';g.fillRect(x+2,y+2,EW-4,EH-4);g.fillStyle='#14452b';g.fillRect(x+11,y+11,EW-22,EH-22);g.fillStyle='#b9e6b0';g.textAlign='center';const cx=x+EW/2+(right?-14:14);g.font='500 34px '+FB;g.fillText('WAY OUT',cx,y+48);g.fillText('SHAFT : '+d+'M',cx,y+83);g.fillText(east?'SEALDAH':'ESPLANADE',cx,y+144);g.fillText('STATION',cx,y+180);
+     const k=right?1:-1,X=v=>x+EW/2+v*k;g.fillRect(x+30,y+95,EW-60,19);g.beginPath();g.moveTo(X(236),y+104.5);g.lineTo(X(196),y+42);g.lineTo(X(160),y+42);g.lineTo(X(200),y+104.5);g.lineTo(X(160),y+167);g.lineTo(X(196),y+167);g.closePath();g.fill()})},{text:1});
+ const eo=quads();EXITS.forEach((q,i)=>{const x=(i%EC)*EW,y=Math.floor(i/EC)*EH;wallQuad(eo,q.t,q.s,WALKSIDE[q.t],q.t==='EB'?1.0:0.46,q.t==='EB'?1.30:0.76,0.363,[x/2048,1-(y+EH)/2048,(x+EW)/2048,1-y/2048],R-0.03)});L0.exM=new T.MeshStandardMaterial({map:et,roughness:0.6,emissive:0xffffff,emissiveMap:et,emissiveIntensity:0.42});SGC.add(meshOf(eo,L0.exM));
  /* third rail warning */
  const dt=tex(1024,256,(g,w,h)=>{g.fillStyle='#f6c400';g.fillRect(0,0,w,h);g.strokeStyle='#111';g.lineWidth=10;g.strokeRect(12,12,w-24,h-24);g.fillStyle='#111';g.beginPath();g.moveTo(130,38);g.lineTo(224,212);g.lineTo(36,212);g.closePath();g.fill();g.fillStyle='#f6c400';g.beginPath();g.moveTo(138,84);g.lineTo(104,148);g.lineTo(128,148);g.lineTo(116,198);g.lineTo(158,130);g.lineTo(134,130);g.closePath();g.fill();g.fillStyle='#111';g.font='600 92px '+FH;g.fillText('DANGER  750 V DC',262,118);g.font='600 52px '+FB;g.fillText('Live third rail. Keep off the track',262,196)},{text:1});
  const dq=quads();for(const t of ['EB','WB']){const L=PATH[t][PATH[t].length-1].s;for(let s=14;s<L-4;s+=24){const p=pathAt(PATH[t],s);if(inBox(p.x,p.z))continue;wallQuad(dq,t,s,-WALKSIDE[t],-1.12,-0.84,0.56,[0,0,1,1])}}SGC.add(meshOf(dq,new T.MeshStandardMaterial({map:dt,roughness:0.7,emissive:0xffffff,emissiveMap:dt,emissiveIntensity:0.14})));
@@ -1654,6 +1627,67 @@ const STOPS={list:[],on:false,t:0};
    const b=c.clone().add(V(0,0.235,0));m4.compose(b,q,one);bc.setMatrixAt(i,m4);gp.push(b);m4.compose(P(p,a+0.12*ws,y+0.42),q,one);ar.setMatrixAt(i,m4)});for(const o of [fm,bd,bc,ar]){o.frustumCulled=false;SG.add(o)}
  STOPS.gm=new T.PointsMaterial({map:TRK.glowTex(),color:0xff2a14,size:0.9,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});const pg=new T.Points(new T.BufferGeometry().setFromPoints(gp),STOPS.gm);pg.frustumCulled=false;SG.add(pg)}
 function stopUpd(dt){STOPS.t+=dt;const f=STOPS.on?Math.max(0,Math.sin(STOPS.t*2*PI*1.1)):0;STOPS.bm.emissiveIntensity=STOPS.on?0.25+3*f:0.05;STOPS.gm.opacity=0.8*f;const e=STOPS.on?1.0:0.12;L0.stopM.emissiveIntensity+=(e-L0.stopM.emissiveIntensity)*Math.min(1,dt*4)}
+/* ================= the tunnel fitted out as in the site photographs ================= */
+const SV={EB:new T.Group(),WB:new T.Group()};G.world.add(SV.EB,SV.WB);
+const SVC=[];
+{const lc=h=>{const c=new T.Color(h).convertSRGBToLinear();return[c.r,c.g,c.b]};
+ const C={galv:lc(0xa2a4a3),dark:lc(0x434445),blk:lc(0x202124),red:lc(0x84261f),fire:lc(0x82504b),coup:lc(0xa03024),fast:lc(0x3a342f),cov:lc(0x8b857b),conc:lc(0xa5a29a),box:lc(0x989c9d),hous:lc(0x55575a)};
+ const MX={all:new T.MeshStandardMaterial({color:new T.Color(3,3,3),roughness:.62,metalness:.22,vertexColors:true}),plate:new T.MeshStandardMaterial({color:new T.Color(3,3,3),roughness:.62,metalness:.2,vertexColors:true}),led:new T.MeshBasicMaterial({color:0xf4f9ff,toneMapped:false})};
+ L0.plateM=MX.plate;Promise.all([ptex('plate_c',1),ptex('plate_n')]).then(([c,n])=>{MX.plate.map=c;MX.plate.normalMap=n;MX.plate.normalScale.set(.9,.9);MX.plate.needsUpdate=true;need=true}).catch(()=>{});
+ /* light from the lamps along the walkway, worked out once for every point */
+ const lk=(t,s,a,b,na,nb)=>poolK(Math.max(lampE(s,a,b,na,nb,0,WALKSIDE[t]),lampE(s,a,b,-na,-nb,0,WALKSIDE[t])*.35));
+ const acc=()=>({p:[],n:[],u:[],c:[],x:[]});
+ const mesh=(o,m,par,uv)=>{if(!o.x.length)return null;const g=new T.BufferGeometry(),i8=(a,k)=>{const b=new Int8Array(a.length);for(let i=0;i<b.length;i++)b[i]=Math.max(-127,Math.min(127,Math.round(a[i]*127)));return new T.BufferAttribute(b,k,true)};g.setAttribute('position',new T.Float32BufferAttribute(o.p,3));g.setAttribute('normal',i8(o.n,3));if(uv)g.setAttribute('uv',new T.Float32BufferAttribute(o.u,2));{const b=new Uint16Array(o.c.length);for(let i=0;i<b.length;i++)b[i]=Math.min(65535,o.c[i]/3*65535);g.setAttribute('color',new T.BufferAttribute(b,3,true))}g.setIndex(o.x);g.computeBoundingSphere();const e=new T.Mesh(g,m);e.matrixAutoUpdate=false;par.add(e);return e};
+ /* flat faces swept along the tunnel; prof = [[a,b,na,nb,v]...] pairs of points, one pair per face */
+ const faces=(o,t,pth,prof,us,k=1,cl=[1,1,1])=>{for(let f=0;f<prof.length;f+=2){const b=o.p.length/3;pth.forEach((q,i)=>{for(const [a,y,na,nb,v] of [prof[f],prof[f+1]]){o.p.push(q.x+q.ux*a,y,q.z+q.uz*a);o.n.push(q.ux*na,nb,q.uz*na);o.u.push(v||0,q.s*us);const e=lk(t,q.s,a,y,na,nb)*k;o.c.push(e*.985*cl[0],e*.995*cl[1],e*cl[2])}})
+  ;const g=i=>[o.p[i*3],o.p[i*3+1],o.p[i*3+2]],A=g(b),B=g(b+1),E=g(b+2),u=A.map((v,i)=>B[i]-v),w=A.map((v,i)=>E[i]-v),fl=(u[1]*w[2]-u[2]*w[1])*o.n[b*3]+(u[2]*w[0]-u[0]*w[2])*o.n[b*3+1]+(u[0]*w[1]-u[1]*w[0])*o.n[b*3+2]<0;for(let i=1;i<pth.length;i++){const j=b+i*2;fl?o.x.push(j-2,j,j-1,j-1,j,j+1):o.x.push(j-2,j-1,j,j-1,j+1,j)}}};
+ const rect=(a0,a1,y0,y1)=>{const l=Math.min(a0,a1),r=Math.max(a0,a1);return[[l,y1,0,1,0],[r,y1,0,1,1],[l,y0,0,-1,0],[r,y0,0,-1,1],[l,y0,-1,0,0],[l,y1,-1,0,1],[r,y0,1,0,0],[r,y1,1,0,1]]};
+ /* round pipe or cable; at(i,s) may move it a little so that a cable sags between its brackets */
+ const pipe=(o,t,pth,a,y,r,n,at,k=1,cl=C.blk)=>{const b=o.p.length/3;pth.forEach((q,i)=>{const [da,dy]=at?at(q.mid,q.s):[0,0];for(let j=0;j<n;j++){const h=j/n*2*PI,c=Math.cos(h),d=Math.sin(h),A=a+da+c*r,Y=y+dy+d*r;o.p.push(q.x+q.ux*A,Y,q.z+q.uz*A);o.n.push(q.ux*c,d,q.uz*c);o.u.push(0,0);const e=lk(t,q.s,A,Y,c,d)*k;o.c.push(e*cl[0],e*cl[1],e*cl[2]);}});const q0=pth[0],fl=q0.ux*q0.tz-q0.uz*q0.tx>0;for(let i=1;i<pth.length;i++)for(let j=0;j<n;j++){const m=b+i*n,k=(j+1)%n;fl?o.x.push(m-n+j,m-n+k,m+j,m-n+k,m+k,m+j):o.x.push(m-n+j,m+j,m-n+k,m-n+k,m+j,m+k)}};
+ /* one part made of boxes [w,h,d,x,y,z,rz], repeated along the tunnel. x = towards the outer wall, y = up, z = along */
+ const FC=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+ const part=bs=>{const v=[],n=[];for(const [w,h,d,x,y,z,rz=0] of bs){const c=Math.cos(rz),q=Math.sin(rz);for(const f of FC){const A=f[0]?[0,1,0]:[1,0,0],B=[f[1]*A[2]-f[2]*A[1],f[2]*A[0]-f[0]*A[2],f[0]*A[1]-f[1]*A[0]];for(const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const X=(f[0]+A[0]*i+B[0]*j)*w/2,Y=(f[1]+A[1]*i+B[1]*j)*h/2,Z=(f[2]+A[2]*i+B[2]*j)*d/2;v.push([X*c-Y*q+x,X*q+Y*c+y,Z+z]);n.push([f[0]*c-f[1]*q,f[0]*q+f[1]*c,f[2]])}}}return{v,n}};
+ const many=(o,g,cl,t,list)=>{/* list: [s,a,y,side,rz] */for(const [s,a,y,sd=1,rz=0] of list){const p=pathAt(PATH[t],s),b=o.p.length/3,c=Math.cos(rz),q=Math.sin(rz);const e0=lk(t,s,a,y,-Math.sign(a)*.7,.7);for(let i=0;i<g.v.length;i++){const [x,yy,z]=g.v[i],[nx,ny,nz]=g.n[i],X=(x*c-yy*q)*sd,Y=x*q+yy*c,NX=(nx*c-ny*q)*sd,NY=nx*q+ny*c;o.p.push(p.x+p.ux*(a+X)+p.tx*z,y+Y,p.z+p.uz*(a+X)+p.tz*z);o.n.push(p.ux*NX+p.tx*nz,NY,p.uz*NX+p.tz*nz);o.u.push(0,0);const e=e0*(.82+.18*NY);o.c.push(e*cl[0],e*cl[1],e*cl[2])}
+   const fl=sd*(p.uz*p.tx-p.ux*p.tz)<0;for(let i=0;i<g.v.length;i+=4){const k=b+i;fl?o.x.push(k,k+1,k+2,k,k+2,k+3):o.x.push(k,k+2,k+1,k,k+3,k+2)}}};
+ const wallA=y=>Math.sqrt(R*R-y*y);
+ const CH=30;const cylP=(()=>{const v=[],n=[];const N=12,r=.1,h=.055;for(let i=0;i<N;i++){const a=i/N*2*PI,b=(i+1)/N*2*PI,A=[Math.cos(a),Math.sin(a)],B=[Math.cos(b),Math.sin(b)];v.push([A[0]*r,A[1]*r,-h],[B[0]*r,B[1]*r,-h],[B[0]*r,B[1]*r,h],[A[0]*r,A[1]*r,h]);n.push([...A,0],[...B,0],[...B,0],[...A,0])}return{v,n}})();
+ const P_arm=part([[.27,.045,.006,-.135,0,.02],[.27,.006,.045,-.135,-.02,0],[.008,.17,.05,-.004,-.02,0]]),P_clip=part([[.10,.03,.03,-.05,0,0],[.012,.09,.05,-.02,.01,0]]),P_low=part([[.34,.05,.007,-.17,0,.02],[.34,.007,.045,-.17,-.022,0],[.01,.22,.06,-.005,-.02,0]]),P_box=part([[.22,.62,.42,-.15,0,0],[.235,.58,.38,-.152,0,0],[.02,.7,.05,-.02,0,-.14],[.02,.7,.05,-.02,0,.14],[.03,.05,.02,-.27,0,.12]]),
+  P_leg=part([[1.30,.05,.05,-.62,0,0],[.92,.035,.035,-.60,-.36,0,.80],[.02,.26,.12,-.01,-.02,0]]),P_rail=part([[.27,.035,.04,-.135,0,0],[.012,.20,.07,-.006,.02,0],[.03,.12,.03,-.255,.05,0],[.24,.03,.035,-.12,-.68,0],[.012,.14,.07,-.006,-.68,0]]),P_std=part([[.42,.14,.30,.02,-.17,0],[.05,.30,.08,.13,.04,0],[.14,.05,.08,.07,.17,0]]),P_gap=part([[.665,.004,.035,0,0,0]]),P_hous=part([[.10,.20,.34,-.05,0,0],[.02,.05,.40,-.02,.12,0]]),P_led=part([[.012,.16,.30,-.108,0,0]]),
+  bolt=(x,z)=>[[.05,.055,.05,x,.04,z],[.032,.05,.032,x,.09,z]],P_seat=part([[.40,.028,.20,0,0,0],[.13,.05,.15,0,.02,0],...bolt(-.15,.045),...bolt(.15,-.045),[.055,.045,.12,-.085,.045,-.01],[.055,.045,.12,.085,.045,.01]]);
+ for(const t of ['EB','WB']){const ws=WALKSIDE[t],os=-ws,P2=PATH[t],L=P2[P2.length-1].s;const ok=s=>{const p=pathAt(P2,s);return !inBox(p.x,p.z)};
+  const lampS=[];for(let i=0;i<Math.floor(L/9.6);i++)if(ok(4+i*9.6))lampS.push(4+i*9.6);
+  const at=(ph,off=0)=>[Math.sin(ph*DEG)*(R-off),Math.cos(ph*DEG)*(R-off)];const kit=os>0;/* the monitoring kit hangs on the cable wall in the eastbound tunnel */
+  const hung=kit?[2.17,2.02]:[2.05,1.76],tier=kit?[.80,.62,.45]:[1.42,1.10,.90,.70];
+  for(let c0=0;c0<L;c0+=CH){const c1=Math.min(L,c0+CH),par=new T.Group();SV[t].add(par);const A=acc(),F=acc(),pl=acc(),led=acc();
+   const every=(d,o=0)=>{const l=[];for(let s=o+Math.max(0,Math.ceil((c0-o)/d))*d;s<c1&&s<L-.4;s+=d)if(s>.2&&ok(s))l.push(s);return l};
+   const all=P2.filter(q=>q.s>=c0-.01&&q.s<=c1+1.25),runs=[];{let c=[];for(const q of all){if(q.ring)c.push(q);else if(c.length){runs.push(c);c=[]}}if(c.length)runs.push(c)}
+   const D0=1.50,D1=2.38;for(const r of runs){if(r.length<2)continue;const f=[];for(let i=0;i<r.length;i++){f.push(r[i]);if(i<r.length-1){const q=pathAt(P2,(r[i].s+r[i+1].s)/2);q.mid=1;f.push(q)}}
+    /* walkway: steel plates on brackets, open at the wall side */faces(pl,t,r,[[D0*ws,WALK,0,1,ws>0?0:1],[D1*ws,WALK,0,1,ws>0?1:0]],1/2.4,1.12);faces(A,t,r,rect(D0*ws,(D0+.012)*ws,WALK-.055,WALK-.001),1,.8,C.galv);faces(A,t,r,rect(D1*ws,(D1-.012)*ws,WALK-.055,WALK-.001),1,.7,C.galv);faces(A,t,r,[[D0*ws,WALK-.012,0,-1,0],[D1*ws,WALK-.012,0,-1,1]],1,.5,C.dark);
+    /* handrail tube, flat channel, conduit, fire main */pipe(A,t,r,2.64*ws,WALK+.96,.03,8,null,1.05,C.galv);faces(A,t,r,rect(2.68*ws,2.75*ws,WALK+.70,WALK+.745),1,.95,C.galv);pipe(F,t,r,(wallA(WALK+.80)-.02)*ws,WALK+.80,.014,4,null,.8,C.galv);pipe(A,t,r,2.71*ws,WALK+.30,.082,10,null,1,C.fire);
+    /* cables slung below the walkway */for(const [a,y,rr] of [[2.18,WALK-.25,.028],[2.27,WALK-.27,.03],[2.10,WALK-.29,.024]])pipe(F,t,f,a*ws,y,rr,4,(m,s)=>[Math.sin(s*.7+a*9)*.02,m?-.035:0],.8);
+    /* high voltage cables */{const [a,y]=at(38.5,.17);[[0,0,C.red],[-.06,.012,C.blk],[.055,.0,C.red],[.0,.05,C.blk]].forEach(([da,dy,cl],k)=>pipe(A,t,f,(a+da)*ws,y+.05+dy,.026,5,(m,s)=>[0,(m?-.022:0)+Math.sin(s*.9+k)*.006],1,cl))}
+    if(t==='EB')for(const ph of [53.5,57.5]){const [b,z]=at(ph,.16);for(const d of [-.045,.02,.07])pipe(A,t,f,(b+d)*ws,z+.045,.016,4,(m,s)=>[Math.sin(s*1.3+d*40)*.008,m?-.02:0])}
+    /* cable wall opposite the walkway, heights read from the photograph at rings 1107 to 1111 */for(const y of hung)pipe(A,t,f,(wallA(y)-.085)*os,y+.012,.034,6,(m,s)=>[0,(m?-.018:0)+Math.sin(s*1.1+y*7)*.005]);
+    tier.forEach((y,k)=>{const n=[2,3,3,2][k]||2;for(let c=0;c<n;c++)pipe(A,t,f,(wallA(y)-.07-c*.055)*os,y+.03,[.014,.02,.017][c%3],4,(m,s)=>[Math.sin(s*.8+c*2+k)*.012,(m?-.022:0)+Math.sin(s*1.7+c+k)*.006])});
+    {const y=-.36;faces(A,t,r,rect((wallA(y)-.16)*os,(wallA(y)-.20)*os,y-.005,y+.03),1,.95,C.galv)}{const [a,z]=at(7,.05);pipe(F,t,r,a*os,z,.004,3)}}
+   many(A,P_leg,C.galv,t,every(1.2,.6).map(s=>[s,2.80*ws,WALK-.085,ws]));many(A,P_rail,C.galv,t,every(2.4,1.2).map(s=>[s,wallA(WALK+.9)*ws,WALK+.88,ws]));many(A,cylP,C.coup,t,every(6,2.1).map(s=>[s,2.71*ws,WALK+.30,ws]));
+   const arms=[];for(const ph of [32,38.5].concat(t==='EB'?[53.5,57.5]:[])){const [a,y]=at(ph,.004);for(const s of every(1.2,ph===32?1.2:.6))arms.push([s,a*ws,y,ws,-.12])}for(const y of tier)for(const s of every(1.2,.35))arms.push([s,wallA(y)*os,y,os,-.1]);{const [a,y]=at(43);for(const s of every(1.2,.95))arms.push([s,a*os,y,os,-.1])}
+   many(A,P_arm,C.dark,t,arms);many(F,P_clip,C.dark,t,hung.flatMap(y=>every(1.2,.35).map(s=>[s,wallA(y)*os,y-.03,os])));
+   many(A,P_low,C.galv,t,every(1.2,.6).map(s=>[s,wallA(-.36)*os,-.38,os,.34]).concat(every(1.2,1.1).map(s=>[s,wallA(-.72)*os,-.72,os,.42])));
+   many(A,P_box,C.box,t,every(46,17).map(s=>{for(let k=0;k<6;k++)if(SECT.some(q=>q.t===t&&Math.abs(ringS[t][q.ring]+.6-s)<2.4)||D.nodes.some(n=>n.tunnel===t&&Math.abs(ringS[t][n.ring]-s)<1))s+=1.2;return s}).map(s=>[s,wallA(.12)*os,.12,os]));
+   /* third rail cover and its stands */const tr=os*1.48,rp=all;if(rp.length>1)faces(A,t,rp,[[tr-.13,RAIL+.215,0,1,0],[tr+.13,RAIL+.215,0,1,1],[tr+.13*os,RAIL+.215,os,0,0],[tr+.13*os,RAIL+.03,os,0,1],[tr-.13*os,RAIL+.215,-os,0,0],[tr-.13*os,RAIL+.165,-os,0,1],[tr-.13,RAIL+.2,0,-1,0],[tr+.13,RAIL+.2,0,-1,1]],1,1,C.cov);
+   const ev2=(d,o)=>{const l=[];for(let s=o+Math.max(0,Math.ceil((c0-o)/d))*d;s<c1&&s<L-.3;s+=d)l.push(s);return l};many(A,P_std,C.conc,t,ev2(4.8,2).map(s=>[s,tr,RAIL-.04,os]));
+   /* rail seats, and joints across the plinths */many(F,P_seat,C.fast,t,[-.7535,.7535].flatMap(a=>ev2(.65,.3).map(s=>[s,a,-2.032,1])));many(F,P_gap,C.blk,t,[-.7535,.7535].flatMap(a=>ev2(4.55,a>0?2.7:1.6).map(s=>[s,a,-2.044,1])));
+   const lamps=lampS.filter(s=>s>=c0&&s<c1);{const [a,y]=at(46,.02);many(A,P_hous,C.hous,t,lamps.map(s=>[s,a*ws,y,ws,.62]));many(led,P_led,[1,1,1],t,lamps.map(s=>[s,a*ws,y,ws,.62]))}
+   mesh(A,MX.all,par);const fm=mesh(F,MX.all,par);mesh(pl,MX.plate,par,1);mesh(led,MX.led,par);const pm=pathAt(P2,(c0+c1)/2);SVC.push({t,g:par,f:fm,x:pm.x,z:pm.z,h:(c1-c0)/2})}
+  const [ga,gy]=at(46.5,.30);const gp=new T.Points(new T.BufferGeometry().setFromPoints(lampS.map(s=>P(pathAt(P2,s),ga*ws,gy))),new T.PointsMaterial({map:TRK.glowTex(),color:0xcfe0ff,size:2.1,transparent:true,opacity:.85,depthWrite:false,blending:T.AdditiveBlending}));gp.frustumCulled=false;SV[t].add(gp)}
+ /* red stencilled ring numbers on the cable wall, one on every ring */
+ const nt=tex(1024,160,(g,w,h)=>{g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,w,h);g.fillStyle='#b3202a';g.font='700 150px '+FH;g.textAlign='center';for(let i=0;i<10;i++)g.fillText(String(i),i*102.4+51,132);let sd=9;const r2=()=>(sd=(sd*16807)%2147483647)/2147483647;g.globalCompositeOperation='destination-out';for(let i=0;i<10;i++){g.fillRect(i*102.4+48,0,7,h)}for(let i=0;i<900;i++){g.globalAlpha=r2()*.7;g.fillRect(r2()*w,r2()*h,2+r2()*5,2+r2()*4)}g.globalAlpha=1},{text:1});
+ const nq={EB:quads(),WB:quads()};for(const t of ['EB','WB']){const side=-WALKSIDE[t],y0=t==='EB'?.905:1.18,hh=.15,wd=.092,r=R-.012;for(const [ring,s] of Object.entries(ringS[t])){const c=pathAt(PATH[t],s),sg=Math.sign(-c.uz*side*c.tx+c.ux*side*c.tz);[...String(ring)].forEach((d,k,A)=>{const o=nq[t],b=o.pos.length/3;for(const [u,v] of [[0,0],[1,0],[0,1],[1,1]]){const p=pathAt(PATH[t],s+((k+u-A.length/2)*wd)*sg),y=y0+v*hh,a=Math.sqrt(r*r-y*y)*side;o.pos.push(p.x+p.ux*a,y,p.z+p.uz*a);o.nor.push(-p.ux*a/r,-y/r,-p.uz*a/r);o.uv.push((+d+u)/10,v)}o.idx.push(b,b+1,b+3,b,b+3,b+2)})}SV[t].add(meshOf(nq[t],new T.MeshStandardMaterial({map:nt,transparent:true,roughness:.9,emissive:0xffffff,emissiveMap:nt,emissiveIntensity:.22,depthWrite:false})))}
+}
+/* only fit out the tunnel you can see */
+let SVT=0;function svUpd(dt){if(window.LF&&LF.svAll){for(const c of SVC)c.g.visible=c.f.visible=true;SV.EB.visible=SV.WB.visible=true;return}if((SVT+=dt)<.3)return;SVT=0;if(!G.world.visible)return;const tu=ZN==='tunnel'||ZN==='ride'||(ZN==='desk'&&DESK.in);M.shell.visible=!tu;const p=camWorld().p,d={};for(const c of SVC){const e=Math.hypot(c.x-p.x,c.z-p.z)-c.h;c.g.visible=!tu||e<78;if(c.f)c.f.visible=tu&&e<16}if(!tu){SV.EB.visible=SV.WB.visible=true;return}for(const t of ['EB','WB']){let b=1e9;for(let i=0;i<PATH[t].length;i+=6){const q=PATH[t][i],e=(q.x-p.x)**2+(q.z-p.z)**2;if(e<b)b=e}d[t]=Math.sqrt(b)}for(const [a,b] of [['EB','WB'],['WB','EB']])SV[a].visible=!(d[b]<4.6&&d[a]>5.5&&!inBox(p.x,p.z)&&d[b]<d[a])}
+
 /* ================= the lift from street to tunnel ================= */
 const LIFT=new T.Group();sc.add(LIFT);LIFT.visible=false;const CABIN=new T.Group();LIFT.add(CABIN);const DEPTH=GROUND-WALK;
 {const yel=new T.MeshStandardMaterial({color:0xf2c200,roughness:0.5}),dk=new T.MeshStandardMaterial({color:0x3d4447,roughness:0.6,metalness:0.5});const pl=tex(512,512,(g,w)=>{g.fillStyle='#1c5a3a';g.fillRect(0,0,w,w);g.strokeStyle='rgba(0,210,106,.9)';for(const r of [236,120]){g.lineWidth=r>200?14:5;g.beginPath();g.arc(256,256,r,0,7);g.stroke()}g.fillStyle='rgba(255,255,255,.95)';g.font='600 54px '+FH;g.textAlign='center';g.fillText('STAND HERE',256,250);g.font='600 36px '+FH;g.fillText('To the tunnel',256,296)},{text:1});
@@ -1725,8 +1759,8 @@ function guideUpd(dt){const c=SPK2.cur;if(!GD.ok||!GD.g.visible)return;const tal
   GD.blink-=dt;const bl=GD.blink<0.13?1:0;if(GD.blink<0)GD.blink=2+Math.random()*3.4;setMorph('AK_09_EyeBlinkLeft',bl,0.6);setMorph('AK_10_EyeBlinkRight',bl,0.6);setMorph('AK_44_MouthSmileLeft',talking?0.12:0.32,k*0.3);setMorph('AK_45_MouthSmileRight',talking?0.12:0.32,k*0.3)}
 /* ================= day and night ================= */
 const nightSky=TRK.sky.material.map;
-const LZ={night:{tun:[0.10,0xfff3e2,0x443f37,0.10,0xffffff,0.28],street:[0.22,0x8ea4dc,0x5a4630,0.20,0xa9bcff,0.25],out:[0.45,0xe6ecff,0x3a3630,0.5,0xffffff,0.4]},day:{tun:[0.22,0xffffff,0x918d84,0.12,0xffffff,0.2],street:[0.10,0xdfeaff,0x9a8f7e,3.0,0xffedd2,0],out:[0.35,0xf4f8ff,0xa49b8b,2.0,0xfff1dc,0.1]}};
-function lights(){const z=LZ[L0.day?'day':'night'][FZ==='high'?'street':FZ]||LZ.night.out;hemi.intensity=z[0];hemi.color.set(z[1]);hemi.groundColor.set(z[2]);dl.intensity=z[3];dl.color.set(z[4]);head.intensity=z[5];ren.toneMappingExposure=L0.day?(FZ==='tun'?1.12:0.92):(FZ==='tun'?0.98:FZ==='out'?1.0:1.25);setEnv();skyFor();SUN.dirty=true;need=true}
+const LZ={night:{tun:[0.16,0xeef2fa,0x403f40,0.10,0xf2f6ff,0.22],street:[0.22,0x8ea4dc,0x5a4630,0.20,0xa9bcff,0.25],out:[0.45,0xe6ecff,0x3a3630,0.5,0xffffff,0.4]},day:{tun:[0.30,0xfafbff,0x939290,0.12,0xffffff,0.2],street:[0.10,0xdfeaff,0x9a8f7e,3.0,0xffedd2,0],out:[0.35,0xf4f8ff,0xa49b8b,2.0,0xfff1dc,0.1]}};
+function lights(){const z=LZ[L0.day?'day':'night'][FZ==='high'?'street':FZ]||LZ.night.out;hemi.intensity=z[0];hemi.color.set(z[1]);hemi.groundColor.set(z[2]);dl.intensity=z[3];dl.color.set(z[4]);head.intensity=z[5];ren.toneMappingExposure=L0.day?(FZ==='tun'?1.26:0.92):(FZ==='tun'?1.12:FZ==='out'?1.0:1.25);setEnv();skyFor();SUN.dirty=true;need=true}
 const SKY={};function skyFor(){const lob=ZN==='sky'||ZN==='none';let m=nightSky,rp=false;if(!lob){const t=SKY[L0.day?'day':'night'];if(t){m=t;rp=true}}TRK.sky.material.toneMapped=false;if(TRK.sky.material.map!==m){TRK.sky.material.map=m;need=true}TRK.sky.rotation.y=rp?SUN.rot||0:0}
 for(const k of ['day','night'])new T.TextureLoader().load(BASE+'sky_'+k+'.webp',t=>{t.encoding=T.sRGBEncoding;t.wrapS=T.RepeatWrapping;t.repeat.set(1,1/0.56);t.offset.set(0,-0.44/0.56);t.anisotropy=4;SKY[k]=t;skyFor();need=true});
 /* the sun of the photographed sky, turned so that it rakes across the street */
@@ -1748,7 +1782,7 @@ function loadWorld(on){if(WLD)return WLD;WLD=(async()=>{const jobs=[loadHands(),
 /* in the headset, thin out the street if frames run late, so motion stays smooth */
 const Q={l:HEADSET?1:0,a:0.012,t:0};function quality(dt){if(!ren.xr.isPresenting||window.__ts)return;Q.a+=(dt-Q.a)*0.03;Q.t+=dt;if(Q.l===1&&!Q.i&&PPL.length>3){Q.i=1;PPL.forEach((q,i)=>{if(!q.stand&&i>=8)q.r.visible=false})}if(Q.t<4)return;if(Q.a>0.0172&&Q.l<3){Q.l++;Q.t=0;if(Q.l>1)try{localStorage.setItem('bbt-lite2','1')}catch(e){}PPL.forEach((q,i)=>q.r.visible=!q.stand&&i<(Q.l>1?5:8)||q.stand&&Q.l<2);L0.bq=Q.l>2?0.45:Q.l>1?0.7:1;bS=-1e9}}
 ren.xr.addEventListener('sessionstart',()=>{try{ren.xr.setFoveation(1)}catch(e){}try{const s=ren.xr.getSession(),f=s.supportedFrameRates;if(HEADSET&&f&&s.updateTargetFrameRate){const v=[...f].filter(q=>q>=72).sort((a,b)=>a-b)[0];if(v)s.updateTargetFrameRate(v).catch(()=>{})}}catch(e){}});
-function update(dt){quality(dt);sunUpd(dt);if(TRK.AU.ctx)listener();stopUpd(dt);guideUpd(dt);if(XR.src)for(const hd of Object.keys(XR.src)){const o=XR.src[hd];const tl=o.held&&o.held.type==='tool';if(!o.hand||tl){ctlHand(o,hd,dt);if(o.sk)o.sk.r.visible=true}else if(o.sk)o.sk.r.visible=false;if(o.hand&&tl&&window.XP&&XP.HT[hd]&&XP.HT[hd].sk)XP.HT[hd].sk.r.visible=false}}
+function update(dt){quality(dt);sunUpd(dt);svUpd(dt);if(TRK.AU.ctx)listener();stopUpd(dt);guideUpd(dt);if(XR.src)for(const hd of Object.keys(XR.src)){const o=XR.src[hd];const tl=o.held&&o.held.type==='tool';if(!o.hand||tl){ctlHand(o,hd,dt);if(o.sk)o.sk.r.visible=true}else if(o.sk)o.sk.r.visible=false;if(o.hand&&tl&&window.XP&&XP.HT[hd]&&XP.HT[hd].sk)XP.HT[hd].sk.r.visible=false}}
 setQuality(ultra);
 return{setQuality,get ultra(){return ultra},SUN,casts,ptex,ENVS,HEADSET,Q,refresh,speakNow,L0,ST,SP,SC,SL,SIDE,PLAT,CARS,PPL,streetUpd,zone,get zoneName(){return ZN},loadWorld,setDay,lights,inst,glb,useEnv,vehMat,KIND,SEAT,DRV,UV,VLEN,LEFT,streetS,spinMat,tex,upload,img,buf,setP,toolModel,bayProps,toolFromHand,trackHand,skinHand,poseHand,CURL,GT,HM,TR,trainPose,headL,STOPS,LIFT,CABIN,DEPTH,liftAt,liftWall,liftRail,yawQ,PAINTS,ZNis:()=>ZN,VOICE,speak,shut,once,loopSnd,GD,guidePut,guideOff,play,update,SG,FB,FH,SECT}
 }catch(err){console.error('LF',err);window.__lfErr=String(err&&err.stack||err);return null}})();
@@ -2114,14 +2148,14 @@ const ENDS=new T.Group();sc.add(ENDS);ENDS.visible=false;const LR=4.2,LCY=0.9;
   const LGR={LA:new T.Group(),LB:new T.Group()};ENDS.add(LGR.LA,LGR.LB);ENDS.userData.L=LGR;const G0=()=>({p:[],n:[],u:[],c:[],x:[]}),mk=(o,m,par)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(o.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(o.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(o.u,2));if(o.c.length)g.setAttribute('color',new T.Float32BufferAttribute(o.c,3));g.setIndex(o.x);const q=new T.Mesh(g,m);par.add(q);return q};
   /* sweep a cross section [lat, y, nLat, nY, v] along the loop */
   const sweep=(o,pth,pr,us,cf,open=true)=>{const b0=o.p.length/3,n=pr.length;pth.forEach((q,i)=>{for(const [a,y,na,ny,v] of pr){o.p.push(q.x+q.ux*a,y,q.z+q.uz*a);o.n.push(q.ux*na,ny,q.uz*na);o.u.push(q.s*us,v);if(cf){const c=cf(q.s,a,y);o.c.push(c,c*0.985,c*0.95)}}if(i)for(let j=0;j<n-1;j++){const k=b0+(i-1)*n+j;o.x.push(k,k+1,k+n,k+1,k+n+1,k+n)}})};
-  const N=46,tp=[...Array(N+1)].map((_,j)=>{const a=(-138+276*j/N)*PI/180;return[-Math.sin(a)*LR,LCY+Math.cos(a)*LR,Math.sin(a),-Math.cos(a),j/N]});
+  const N=46,tp=[...Array(N+1)].map((_,j)=>{const a=(-138+276*j/N)*PI/180;return[-Math.sin(a)*LR,LCY+Math.cos(a)*LR,Math.sin(a),-Math.cos(a),1-((-138+276*j/N)+135)/270]});
   const yl=new T.MeshStandardMaterial({color:0xf2c200,roughness:0.7,emissive:0x5a4700}),gl=new T.MeshBasicMaterial({color:0x00d26a,side:T.DoubleSide,toneMapped:false}),wl=new T.MeshStandardMaterial({color:0x8f8b82,roughness:0.95,side:T.DoubleSide});
-  for(const t of ['LA','LB']){const LP=[],EG=LGR[t],P2=PATH[t],Lm=plen(t),tube=G0(),floor=G0(),rail=G0(),pipe=G0(),line=G0(),led=G0(),stp=new T.InstancedMesh(new T.BoxGeometry(1,1,1),M.sleeper,14),m5=new T.Matrix4(),q5=new T.Quaternion();stp.frustumCulled=false;EG.add(stp);sweep(tube,P2,tp,1/2.4,(s,a,y)=>lit(near(s),0.40)*(0.72+0.28*Math.min(1,Math.max(0,(y+2)/4.5))));sweep(floor,P2,[...Array(9)].map((_,j)=>{const a=-2.98+5.96*j/8;return[a,FLY,0,1,a/2.4]}),1/2.4,s=>lit(near(s),0.42));
+  for(const t of ['LA','LB']){const LP=[],EG=LGR[t],P2=PATH[t],Lm=plen(t),tube=G0(),floor=G0(),rail=G0(),pipe=G0(),line=G0(),led=G0(),stp=new T.InstancedMesh(new T.BoxGeometry(1,1,1),M.sleeper,14),m5=new T.Matrix4(),q5=new T.Quaternion();stp.frustumCulled=false;EG.add(stp);sweep(tube,P2,tp,-1/4.8,(s,a,y)=>lit(near(s),0.40)*(0.72+0.28*Math.min(1,Math.max(0,(y+2)/4.5))));sweep(floor,P2,[...Array(9)].map((_,j)=>{const a=-2.98+5.96*j/8;return[a,FLY,0,1,a/2.4]}),1/2.4,s=>lit(near(s),0.42));
     for(const c of [-0.7535,0.7535])for(const pr of [[[c-0.035,RAIL,0,1,0],[c+0.035,RAIL,0,1,1]],[[c+0.035,RAIL,1,0,0],[c+0.035,FLY,1,0,1]],[[c-0.035,FLY,-1,0,0],[c-0.035,RAIL,-1,0,1]]])sweep(rail,P2,pr,1);
     for(const [a,y,rr2] of [[-3.72,0.1,0.07],[-3.86,0.38,0.05],[-3.93,0.62,0.05]])sweep(pipe,P2,[...Array(9)].map((_,j)=>{const g=j/8*2*PI;return[a+Math.cos(g)*rr2,y+Math.sin(g)*rr2,Math.cos(g),Math.sin(g),j/8]}),1);
     sweep(line,P2,[[1.84,FLY+0.006,0,1,0],[1.94,FLY+0.006,0,1,1]],1);sweep(led,P2,[[3.1,-1.18,-1,0,0],[3.17,-1.10,-1,0,1]],1);for(let q=4.5;q<Lm-2;q+=lampS)for(const g of [-1,1])LP.push([t,q,g]);
     /* steps down from the walkway */for(const e of [0,1]){for(let i=0;i<7;i++){const d=0.3*i+0.15,q=pathAt(P2,e?Lm-d:d),top=WALK-(WALK-SLAB-0.07)*(i+0.5)/7,h=top-FLY;m5.compose(V(q.x+q.ux*2.12,FLY+h/2,q.z+q.uz*2.12),q5.setFromAxisAngle(V(0,1,0),Math.atan2(q.tx,q.tz)),V(1.05,h,0.31));stp.setMatrixAt(e*7+i,m5)}
-      const q=pathAt(P2,e?Lm:0),sh=new T.Shape();sh.absarc(0,LCY,LR+0.05,0,PI*2);const ho=new T.Path();ho.absarc(0,0,R-0.01,0,PI*2,true);sh.holes.push(ho);const w=new T.Mesh(new T.ShapeGeometry(sh,40),M.sleeper);w.position.set(q.x,0,q.z);w.rotation.y=Math.atan2(q.tx,q.tz);w.material=wl;EG.add(w);
+      const q=pathAt(P2,e?Lm:0),sh=new T.Shape();sh.absarc(0,LCY,LR+0.05,0,PI*2);const ho=new T.Path();ho.absarc(0,0,R-0.01,0,PI*2,true);sh.holes.push(ho);const w=new T.Mesh(new T.ShapeGeometry(sh,40),M.sleeper);w.position.set(q.x,0,q.z);w.rotation.y=Math.atan2(q.tx,q.tz);w.material=wl;EG.add(w);{const k=new T.Mesh(new T.BoxGeometry(3.95,0.34,0.5),wl);k.position.set(q.x,FLY-0.18,q.z);k.rotation.y=w.rotation.y;EG.add(k)}
       /* boards above the track, read from both sides */const to=t==='LA'?['WESTBOUND','EASTBOUND']:['EASTBOUND','WESTBOUND'];const bt=(a,b,c)=>LF.tex(1024,256,(g,w2,h2)=>{g.fillStyle='#0F2A1C';g.fillRect(0,0,w2,h2);g.strokeStyle='#00D26A';g.lineWidth=10;g.strokeRect(12,12,w2-24,h2-24);g.fillStyle='#fff';g.textAlign='center';g.font='600 104px '+LF.FH;g.fillText(a,w2/2,122);g.fillStyle=c;g.font='500 54px '+LF.FB;g.fillText(b,w2/2,202)},{text:1});
       const q2=pathAt(P2,e?Lm-3.4:3.4),yw=Math.atan2(q2.tx,q2.tz),bd=new T.Group();bd.position.set(q2.x,3.0,q2.z);const f1=new T.Mesh(new T.PlaneGeometry(2.4,0.6),new T.MeshBasicMaterial({map:bt('LOOP LINE','To the '+to[e].toLowerCase()+' tunnel','#7be8b0'),toneMapped:false})),f2=new T.Mesh(f1.geometry,new T.MeshBasicMaterial({map:bt(to[1-e]+' TUNNEL','Monitored section starts here','#ffe27a'),toneMapped:false}));f1.rotation.y=e?yw:yw+PI;f2.rotation.y=e?yw+PI:yw;const o1=V(0,0,0.04).applyAxisAngle(V(0,1,0),f1.rotation.y);f1.position.copy(o1);f2.position.copy(o1).negate();const bk=new T.Mesh(new T.BoxGeometry(2.46,0.66,0.05),M.bracket);bk.rotation.y=yw;bd.add(f1,f2,bk);EG.add(bd)}
   mk(tube,M.lin,EG);mk(floor,M.slab,EG);mk(rail,M.railTop,EG);mk(pipe,M.steel,EG);mk(line,yl,EG);mk(led,gl,EG);
@@ -2727,7 +2761,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   if(mode==='orbit')ctl.update();
   if(need||ren.xr.isPresenting){ren.render(sc,cam);if(!ren.xr.isPresenting)drawLabels();need=false}}
 ren.setAnimationLoop(loop);
-window.__api={loop,ren,sc,T,V,wp,nodeObj,PATH,pathAt,P,ringS,where,camWorld,walk,atNode,setView,select,enterFree,FM,xrAction,XR,look:(id,dx,dy,dz)=>{const t=wp(gwObj[id]||nodeObj[id]);anim=false;G.crown.visible=true;orbitTo(t.clone().add(V(dx,dy,dz)),t,'EB');anim=null},rig,cam};
+window.__api={lampE,loop,ren,sc,T,V,wp,nodeObj,PATH,pathAt,P,ringS,where,camWorld,walk,atNode,setView,select,enterFree,FM,xrAction,XR,look:(id,dx,dy,dz)=>{const t=wp(gwObj[id]||nodeObj[id]);anim=false;G.crown.visible=true;orbitTo(t.clone().add(V(dx,dy,dz)),t,'EB');anim=null},rig,cam};
 select(sel);size();anim=false;atNode(sel);anim=null;document.querySelector('#v-node').setAttribute('aria-pressed','true');
 window.__ready=true;
 if(window.LF){let d=false;try{d=localStorage.getItem('bbt-day')==='1'}catch(e){}LF.setDay(d);const sv=navigator.connection&&navigator.connection.saveData;if(!sv&&!window.__noIdle)setTimeout(()=>LF.loadWorld(()=>{LF.refresh();need=true}),1500)}
