@@ -57,6 +57,16 @@ See `controller-guide.png`.
 | Car, taxi | 100 km/h |
 | Bus, auto, scooter, truck, van | 60 to 90 km/h |
 
+### The city
+
+The street over the tunnels is now part of a city of 8.2 km of connected roads with 28 junctions. All of it can be driven, walked and flown over. Only the street above the eastbound tunnel follows the real alignment. The other roads, the park and the buildings are invented and are not a map of Bowbazar.
+
+- **Signals**: junctions with three or four roads have traffic lights. Traffic stops at red. **Auto** also stops at red and picks its own way.
+- **To site**: this key on the dashboard drives back to the metro site by the shortest road.
+- **City map**: on the dashboard of every road vehicle, on the helicopter panel, and in the menu while above ground. The yellow dot is the metro site.
+- **City park**: under Go to in the menu. It has a pond, a clock tower that shows the time, and four gates. People can walk in; cars stay out. The helicopter can land on the grass and on any road.
+- Houses near the visitor are drawn in full. Further away the same houses are drawn as light copies, to keep the drawing load down.
+
 Vehicles can collide. The body is dented where it was hit, glass cracks, and the controllers shake. People who are hit fall, get up hurt and limp away. Getting into a car that has a driver pulls the driver out. **Street action** under Options in the menu turns all of this off, and vehicles then stop before they touch anything: use that for client and safety training sessions.
 
 The locomotive body follows photographs of a WAG-7 class engine. Number, name plate and roundel are Geolook's own.
